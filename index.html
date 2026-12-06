@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Obesity Level Prediction</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <div><h1>Obesity Level Prediction</h1><p>Machine Learning Based Prediction System</p></div>
+  <span>XGBoost • Random Forest • SVM</span>
+</header>
+
+<main>
+<section class="hero">
+  <small>AI HEALTH PREDICTION</small>
+  <h2>Predict Your Obesity Level</h2>
+  <p>Enter dietary, lifestyle and physical information to receive a machine-learning prediction.</p>
+</section>
+
+<section class="card">
+<h2>User Information</h2>
+<form id="predictionForm">
+<div class="grid">
+<label>Age<input name="Age" type="number" min="1" max="120" step="0.1" required></label>
+<label>Gender<select name="Gender" required><option value="">Select</option><option>Male</option><option>Female</option></select></label>
+<label>Height (metres)<input name="Height" type="number" min=".5" max="2.5" step=".01" required></label>
+<label>Weight (kg)<input name="Weight" type="number" min="10" max="300" step=".1" required></label>
+<label>Family history<select name="family_history_with_overweight" required><option value="">Select</option><option>yes</option><option>no</option></select></label>
+<label>High-calorie food (FAVC)<select name="FAVC" required><option value="">Select</option><option>yes</option><option>no</option></select></label>
+<label>Vegetable consumption (FCVC)<input name="FCVC" type="number" min="1" max="3" step=".1" required></label>
+<label>Main meals (NCP)<input name="NCP" type="number" min="1" max="5" step=".1" required></label>
+<label>Water consumption (CH2O)<input name="CH2O" type="number" min="1" max="5" step=".1" required></label>
+<label>Physical activity (FAF)<input name="FAF" type="number" min="0" max="3" step=".1" required></label>
+<label>Technology use (TUE)<input name="TUE" type="number" min="0" max="3" step=".1" required></label>
+<label>Alcohol (CALC)<select name="CALC" required><option value="">Select</option><option>no</option><option>Sometimes</option><option>Frequently</option><option>Always</option></select></label>
+<label>Food between meals (CAEC)<select name="CAEC" required><option value="">Select</option><option>no</option><option>Sometimes</option><option>Frequently</option><option>Always</option></select></label>
+<label>Smoking<select name="SMOKE" required><option value="">Select</option><option>yes</option><option>no</option></select></label>
+<label>Transportation<select name="MTRANS" required><option value="">Select</option><option>Automobile</option><option>Motorbike</option><option>Public_Transportation</option><option>Walking</option><option>Bike</option></select></label>
+</div>
+<button id="predictBtn">Predict Obesity Level</button>
+</form>
+<p class="note">BMI is calculated automatically from height and weight.</p>
+</section>
+
+<section id="loading" class="card hidden">Running the three models...</section>
+
+<section id="result" class="card hidden">
+<small>PREDICTION RESULT</small>
+<div class="result"><h2 id="ensembleResult">—</h2><div class="bmi">BMI <b id="bmiValue">—</b></div></div>
+<h3>Model Predictions</h3>
+<div class="models">
+<div><b>XGBoost</b><span id="xgbResult">—</span></div>
+<div><b>Random Forest</b><span id="rfResult">—</span></div>
+<div><b>SVM</b><span id="svmResult">—</span></div>
+</div>
+<p class="note">Academic prediction system only; not a medical diagnosis.</p>
+</section>
+
+<section class="card">
+<h2>Model Information</h2>
+<div class="accuracy">
+<div><b>98.80%</b><span>XGBoost</span></div>
+<div><b>97.85%</b><span>Random Forest</span></div>
+<div><b>92.82%</b><span>SVM</span></div>
+<div><b>96.49%</b><span>Mean Accuracy</span></div>
+</div>
+</section>
+</main>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
