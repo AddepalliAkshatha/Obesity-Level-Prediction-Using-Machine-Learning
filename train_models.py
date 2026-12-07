@@ -16,32 +16,32 @@ os.makedirs(MODEL_DIR, exist_ok=True)
 from pathlib import Path
 import pandas as pd
 
-# Find the project directory
 BASE_DIR = Path(__file__).resolve().parent
 
-# Expected CSV location
-DATA_FILE = BASE_DIR / "ObesityDataSet_raw_and_data_sinthetic.csv"
+# Find the uploaded obesity dataset, including filenames with (1)
+matches = list(
+    BASE_DIR.glob("ObesityDataSet_raw_and_data_sinthetic*.csv")
+)
 
-# If not found in root, search project folders
-if not DATA_FILE.exists():
-    matches = list(BASE_DIR.rglob("ObesityDataSet_raw_and_data_sinthetic.csv"))
+if not matches:
+    raise FileNotFoundError(
+        "Obesity dataset not found in the project folder!"
+    )
 
-    if matches:
-        DATA_FILE = matches[0]
-    else:
-        raise FileNotFoundError(
-            "Dataset CSV not found. "
-            f"Project directory: {BASE_DIR}. "
-            f"Available CSV files: "
-            f"{[p.name for p in BASE_DIR.rglob('*.csv')]}"
-        )
+DATA_FILE = matches[0]
+
+print("Dataset found:", DATA_FILE.name)
 
 # Load dataset
 df = pd.read_csv(DATA_FILE, encoding="utf-8-sig")
 
 print("Dataset loaded successfully!")
-print("Dataset location:", DATA_FILE)
 print("Dataset shape:", df.shape)
+
+if df.shape != (2111, 17):
+    raise ValueError(
+        f"Incorrect dataset shape: {df.shape}"
+    )
 
 if df.shape != (2111, 17):
     raise ValueError(f"Unexpected dataset shape: {df.shape}")
