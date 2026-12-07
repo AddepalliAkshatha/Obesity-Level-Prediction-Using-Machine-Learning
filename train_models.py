@@ -12,19 +12,40 @@ DATA_FILE = "ObesityDataSet_raw_and_data_sinthetic.csv"
 MODEL_DIR = "models"
 os.makedirs(MODEL_DIR, exist_ok=True)
 
-import csv
 
-df = pd.read_csv(
-    DATA_FILE,
-    encoding="latin1",
-    sep=",",
-    engine="python",
-    quoting=csv.QUOTE_NONE
-)
+from pathlib import Path
+import pandas as pd
+
+# Find the project directory
+BASE_DIR = Path(__file__).resolve().parent
+
+# Expected CSV location
+DATA_FILE = BASE_DIR / "ObesityDataSet_raw_and_data_sinthetic.csv"
+
+# If not found in root, search project folders
+if not DATA_FILE.exists():
+    matches = list(BASE_DIR.rglob("ObesityDataSet_raw_and_data_sinthetic.csv"))
+
+    if matches:
+        DATA_FILE = matches[0]
+    else:
+        raise FileNotFoundError(
+            "Dataset CSV not found. "
+            f"Project directory: {BASE_DIR}. "
+            f"Available CSV files: "
+            f"{[p.name for p in BASE_DIR.rglob('*.csv')]}"
+        )
+
+# Load dataset
+df = pd.read_csv(DATA_FILE, encoding="utf-8-sig")
 
 print("Dataset loaded successfully!")
+print("Dataset location:", DATA_FILE)
 print("Dataset shape:", df.shape)
-print(df.head())
+
+if df.shape != (2111, 17):
+    raise ValueError(f"Unexpected dataset shape: {df.shape}")
+
 if "family_history_with_overweight " in df.columns:
     df.rename(columns={"family_history_with_overweight ": "family_history_with_overweight"}, inplace=True)
 
