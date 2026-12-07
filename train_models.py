@@ -12,7 +12,7 @@ DATA_FILE = "ObesityDataSet_raw_and_data_sinthetic.csv"
 MODEL_DIR = "models"
 os.makedirs(MODEL_DIR, exist_ok=True)
 
-df = pd.read_csv(DATA_FILE)
+df = pd.read_csv(DATA_FILE, encoding="latin1")
 if "family_history_with_overweight " in df.columns:
     df.rename(columns={"family_history_with_overweight ": "family_history_with_overweight"}, inplace=True)
 
